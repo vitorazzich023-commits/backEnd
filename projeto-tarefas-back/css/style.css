@@ -1,0 +1,157 @@
+.tema-claro {
+    --fundo: #f4f6fb;
+    --cartao: #ffffff;
+    --texto: #1f2937;
+    --texto-suave: #6b7280;
+    --borda: #d9dde7;
+    --destaque: #3b5bdb;
+    --destaque-texto: #ffffff;
+    --erro-fundo: #fde8e8;
+    --erro-texto: #9b1c1c;
+    --ok-fundo: #def7ec;
+    --ok-texto: #03543f;
+}
+
+.tema-escuro {
+    --fundo: #12151c;
+    --cartao: #1c212b;
+    --texto: #e5e7eb;
+    --texto-suave: #9ca3af;
+    --borda: #323a49;
+    --destaque: #748ffc;
+    --destaque-texto: #12151c;
+    --erro-fundo: #3b1c1c;
+    --erro-texto: #fca5a5;
+    --ok-fundo: #12372a;
+    --ok-texto: #86efac;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+a { color: var(--destaque); }
+
+.oculto { display: none !important; }
+
+.conteudo { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+.cartao {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+.cartao-estreito { max-width: 460px; margin: 24px auto; }
+
+.saudacao { color: var(--texto-suave); margin-top: 0; }
+
+.formulario { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.formulario label { font-weight: 600; margin-top: 8px; }
+
+input, select {
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 12px;
+}
+.btn:hover { opacity: .9; }
+.btn-secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+.btn-concluir { margin-top: 0; }
+.formulario .btn-secundario { margin-top: 0; }
+
+.contador { color: var(--texto-suave); }
+.contador-excedido { color: var(--erro-texto); font-weight: 700; }
+
+.alerta { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.alerta ul { margin: 0; padding-left: 18px; }
+.alerta-erro    { background: var(--erro-fundo); color: var(--erro-texto); }
+.alerta-sucesso { background: var(--ok-fundo);   color: var(--ok-texto); }
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--cartao);
+    border-bottom: 1px solid var(--borda);
+}
+.logo { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu .saudacao { margin: 0; }
+.menu { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-tema {
+    padding: 6px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.rodape { text-align: center; color: var(--texto-suave); padding: 24px; font-size: .85rem; }
+
+.barra-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.filtro { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.barra-acoes .btn { margin-top: 0; }
+
+.lista-tarefas { display: flex; flex-direction: column; gap: 12px; }
+.vazio { color: var(--texto-suave); text-align: center; padding: 24px; }
+
+.tarefa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-left: 6px solid var(--borda);
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+.tarefa h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.tarefa p  { margin: 0; color: var(--texto-suave); font-size: .9rem; }
+
+.prioridade-alta  { border-left-color: #e03131; }
+.prioridade-media { border-left-color: #f59f00; }
+.prioridade-baixa { border-left-color: #2f9e44; }
+
+.concluida { opacity: .6; }
+.concluida h2 { text-decoration: line-through; }
+
+@media (max-width: 600px) {
+    .tarefa { flex-direction: column; align-items: flex-start; }
+    .topo { padding: 12px 16px; }
+}

@@ -1,0 +1,11 @@
+[
+    {
+        "id": "6b0d8a14b4266",
+        "usuario_id": "6b0d89dfaca63",
+        "titulo": "tarefa 1",
+        "disciplina": "php",
+        "data_entrega": "2026-12-31",
+        "prioridade": "Alta",
+        "status": "Concluída"
+    }
+]
